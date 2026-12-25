@@ -4,6 +4,16 @@
 
 [三层停车场指南](src/parking_garage/three_floor/README.md) · [Gazebo 场景](src/parking_garage/three_floor/three.world) · [三维点云](src/parking_garage/three_floor/parking_garage.pcd) · [测试记录](src/parking_garage/three_floor/runs/)
 
+## 跨层导航演示
+
+[![点击查看完整视频。小车从一层起步，在二层连续掉头，沿第二条坡道驶上三层并停车。](src/parking_garage/three_floor/video/preview.gif)](https://raw.githubusercontent.com/pazipazil/ackermann/main/src/parking_garage/three_floor/video/ackermann-3d-web.mp4)
+
+**[观看或下载完整 MP4](https://raw.githubusercontent.com/pazipazil/ackermann/main/src/parking_garage/three_floor/video/ackermann-3d-web.mp4)** · 1 分 15 秒 · 720p · 中文解说与可选字幕
+
+上方动图为静音加速预览。完整视频根据 [Gazebo 实测轨迹](src/parking_garage/three_floor/runs/20261225-203557-turns/truth.csv) 重渲染，青线表示规划路线，右上角的橙色圆点表示车辆位置。若浏览器提示下载，保存后用本地播放器打开即可。
+
+## 三组测试的分层轨迹
+
 ![三层停车场实测路线。每行是一组实验，从左至右为一层、二层和三层。蓝线表示楼层行驶，绿线表示上坡，橙色方块表示临时障碍。](src/parking_garage/three_floor/results.png)
 
 ## 运行三层仿真
