@@ -1,0 +1,17 @@
+tomogram (5, 159, 123) valid cells 45804
+Diagonal heuristic is used
+Astar initialized, max_x: 123, max_y: 159, max_layers: 5, time elapsed: 3.468000 ms
+max layers: 5, max_x: 123, max_y: 159
+slices 1 3
+start searching
+path found, time elapsed: 6.659000 ms
+num segs: 35, new interval: 10.142857
+tau: 0.375661
+x0: 63  1  0 81  0  0
+xN:        62 -0.707107         0        81 -0.707107         0
+shape: 316, 6
+smooth height
+Optimization finished for N = 36 at iteration 5, time elapsed: 24.993000 ms, cost: 42966.351722
+316 points, 101.89 m, peak vertical step 0.053 m
+Minimum sampled radius 0.036 m. Vehicle minimum 1.291 m.
+Offline PCT path only. No tracking commands.

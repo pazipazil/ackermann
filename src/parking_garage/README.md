@@ -1,4 +1,6 @@
 # 双层停车场 B1 → B2
+三层车库的同侧折返、对侧换坡与临时障碍测试见 [三层自主导航](three_floor/README.md)。
+
 上坡交互导航请看 [B2 到 B1 自主导航](UPHILL.md)，在本目录执行 `./uphill.sh`。下方为原有下坡建图和跟踪实验。
 
 本目录直接使用现有 `ackermann_robot` 和相邻的 `PCT_planner`。需要本机 ROS 2 Humble、Gazebo Classic 11、Cartographer、已有工作区 install、PCT 原生库和 ~/.venvs/pct。默认 ROS_DOMAIN_ID 为 87，Gazebo 端口为 11487。只在仿真中执行采集和跟踪，避免同时运行键盘、Nav2 或其他速度发布者。

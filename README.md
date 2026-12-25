@@ -1,32 +1,60 @@
-# Ackermann 小车三维跨层导航
+# Ackermann 小车三层停车场自主导航
 
-在 RViz 中点选上层目标，让阿克曼小车从地下二层 **B2** 驶上坡道，绕开地图中没有的箱子，抵达地下一层 **B1**。仓库包含 Gazebo 双层停车场、Cartographer 3D 建图数据、PCT Planner 和车辆控制脚本。
+小车从 **1F 中心**出发，沿坡道上到 **2F**，在二层连续掉头或横穿车库切换坡道，最后停在 **3F 中心**。起点和终点的平面坐标相同，高差为 4.70 米。仿真使用 Gazebo Classic、ROS 2 Humble 和 PCT Planner。
 
-[跨层导航操作指南](src/parking_garage/UPHILL.md) · [停车场建图与回放](src/parking_garage/README.md) · [测试日志](src/parking_garage/data/trial/rviz_run.log)
+[三层停车场指南](src/parking_garage/three_floor/README.md) · [Gazebo 场景](src/parking_garage/three_floor/three.world) · [三维点云](src/parking_garage/three_floor/parking_garage.pcd) · [测试记录](src/parking_garage/three_floor/runs/)
 
-![RViz 中的小车从右侧 B2 出发，沿白色路径绕过坡道上的临时障碍物，驶向左侧 B1 的红色目标点](src/parking_garage/data/trial/detour.png)
+![三层停车场实测路线。每行是一组实验，从左至右为一层、二层和三层。蓝线表示楼层行驶，绿线表示上坡，橙色方块表示临时障碍。](src/parking_garage/three_floor/results.png)
 
-## 运行跨层导航
+## 运行三层仿真
 
-已配置好工作区和 PCT 环境时，在终端执行以下命令。首次克隆请先完成下方的环境配置。
+首次使用请先完成下方的[环境配置](#首次配置)。已配置好工作区和 PCT 环境时，运行以下命令即可在 Gazebo 中观看小车连续两次掉头并驶上三层。
 
 ```bash
-cd ~/ackermann/src/parking_garage
-./uphill.sh
+cd ~/ackermann/src/parking_garage/three_floor
+GUI=true ./run.sh turns
 ```
 
-1. 等待 RViz 显示 **READY**。小车从右侧红色区域 B2 出发。
-2. 点击工具栏的 **Publish Point**，在左侧 B1 字样下方的青绿色通道中央点一次。可参考[示例选点](src/parking_garage/data/trial/selected.png)，坐标约为 `(0.2, -0.6, 0.08)` 米。
-3. 观察白色路径和绿色车身。小车自行搜索坡道，检测到临时箱子后尝试绕行。**BLOCKED** 表示停车等待，**ARRIVED** 表示[已到达目标](src/parking_garage/data/trial/arrived.png)。
+每次选择一个场景。脚本会规划路线、启动车辆、记录轨迹，并在停车后自动验收。去掉 `GUI=true` 可关闭 Gazebo 窗口，GPU 雷达仍需图形环境。
 
-要中止行驶，在另一终端执行 `~/ackermann/src/parking_garage/cancel.sh`。关闭 RViz 或在启动终端按 `Ctrl+C` 结束仿真。
+| 场景 | 在三层车库目录执行 | 观察重点 |
+| --- | --- | --- |
+| 同侧折返 | `GUI=true ./run.sh turns` | 二层连续两次约 180° 掉头，衔接两条北侧坡道 |
+| 对侧换坡 | `GUI=true ./run.sh cross` | 限制部分坡道通行后，从北侧上二层，改走南侧坡道上三层 |
+| 临时障碍 | `GUI=true ./run.sh crate` | 出发前用雷达发现地图外的箱子，重新规划后绕行 |
 
-| 在停车场目录执行 | 用途 |
+**在 RViz 中查看轨迹**时，另开终端进入同一目录，执行运行脚本打印的 `./preview.sh runs/目录名` 命令。白线是规划路线，橙线是 Gazebo 记录的实测路线。也可以直接查看仓库保存的换坡结果，无需启动车辆。
+
+```bash
+cd ~/ackermann/src/parking_garage/three_floor
+./preview.sh runs/20261225-203649-cross
+```
+
+## 地图与导航方法
+
+三层楼面高度约为 0、2.35 和 4.70 米，相邻两层之间各有南北两条坡道。场景复用 EasyNav 的车库网格和激光点云，无需先运行 Cartographer 建图。地图来源与许可见[场景说明](src/parking_garage/three_floor/README.md#场景来源)。
+
+| 步骤 | 实现 |
 | --- | --- |
-| `./uphill.sh --gazebo` | 同时查看 Gazebo 场景与 RViz 路径 |
-| `./uphill.sh --clear` | 取消临时箱子，观察原始规划路径 |
-| `./task.sh check-uphill` | 离线检查路径曲率、绕行和通道封堵，不驱动车辆 |
-| `./view.sh` | 回放已保存的 B1 到 B2 下坡地图和路径 |
+| [跨层搜索](src/parking_garage/three_floor/validate.py) | PCT Planner 从三维点云构建分层代价图，搜索连接起点和目标楼层的坡道 |
+| [楼层规划](src/parking_garage/three_floor/hybrid.py) | Hybrid A* 按位置和航向搜索前进路线，将车身净空和转弯半径纳入约束 |
+| [轨迹优化](src/parking_garage/three_floor/route.py) | 拼接坡道与楼层路线，平滑后复查曲率、可通行空间和坡道支撑 |
+| [定位与跟踪](src/parking_garage/three_floor/drive.py) | 融合 IMU、轮速与雷达点云配准结果，用 Pure Pursuit 控制转向并在弯道降速 |
+| [独立验收](src/parking_garage/three_floor/verify.py) | 用 Gazebo 记录核对坡道、转向、到达位置和停车稳定性，仿真真值仅用于评估 |
+
+## 仿真结果
+
+下表与上方轨迹图对应。终点误差按后轴中心与目标的平面距离计算，验收上限为 25 厘米。
+
+| 场景 | 实测里程 | 终点误差 | 验收记录 |
+| --- | ---: | ---: | --- |
+| 同侧折返 | 106.24 m | 11.6 cm | [通过](src/parking_garage/three_floor/runs/20261225-203557-turns/report.json) |
+| 对侧换坡 | 101.85 m | 9.9 cm | [通过](src/parking_garage/three_floor/runs/20261225-203649-cross/report.json) |
+| 临时障碍 | 107.52 m | 11.2 cm | [通过](src/parking_garage/three_floor/runs/crate/report.json) |
+
+[换坡首轮](src/parking_garage/three_floor/runs/cross/report.json)在三层开阔区出现定位漂移，停车误差为 30.5 厘米。将三层雷达匹配范围从 8 米扩大到 22 米后，复测误差降至 9.9 厘米。
+
+当前三层实验使用固定起终点，全程前进。绕行测试覆盖出发前发现的静态障碍，行驶中遇到突发障碍会停车等待。任意车位选点、倒车和移动障碍物绕行尚未验证。
 
 ## 首次配置
 
@@ -69,43 +97,20 @@ bash -e build.sh
 ### 3. 验证安装
 
 ```bash
-cd ~/ackermann/src/parking_garage
-./task.sh check-uphill
+cd ~/ackermann/src/parking_garage/three_floor
+source env.sh
+python test_route.py
+./test.sh
+python route.py
 ```
 
-看到 `PASS` 后即可执行 `./uphill.sh`。仓库已提供点云和分层地图，首次演示无需重新采集。
-
-## 地图、规划与控制
-
-![Gazebo 双层停车场俯视图，可见车位、承重柱、护栏和坡道开口](src/parking_garage/data/gazebo.png)
-
-停车场每层长 45 米、宽 24 米。两层高差 2.7 米，连接坡道水平长 18 米，坡度为 15%。
-
-| 模块 | 在跨层导航中的作用 |
-| --- | --- |
-| [小车模型与控制](src/ackermann_robot/) | 提供底盘、转向关节、3D 雷达、IMU 和 ros2_control 控制器 |
-| [建图](src/ackermann_mapping/) | 提供 Cartographer 配置，停车场专用参数见 [garage.lua](src/parking_garage/garage.lua) |
-| [在线定位](src/parking_garage/localize.py) | 从已知 B2 起点出发，用轮速和 IMU 预测位姿，再将实时雷达点云与存档地图配准 |
-| [PCT Planner](src/PCT_planner/) | 根据地面高度选择切片，通过 A* 搜索跨层路线并用 GPMP 优化轨迹 |
-| [转向约束](src/parking_garage/steering.py) | 按车轮转角限制曲率，检查车身覆盖区域的地面和净空 |
-| [导航与避障](src/parking_garage/navigate.py) | 根据实时回波调整局部路径，通过 Pure Pursuit 跟踪并发布速度指令 |
-
-### 一次 B2 到 B1 仿真结果
-
-| 指标 | 测量值 |
-| --- | ---: |
-| 初始规划路径长度 | 29.91 m |
-| 车辆要求的最小转弯半径 | 1.29 m |
-| 绕行后剩余路径的最小采样半径 | 2.11 m |
-| 停车后后轴中心到目标的平面距离 | 约 7.9 cm |
-
-本次上坡测试仅在停车后用 Gazebo 真值独立核对位置。可下载[估计轨迹](src/parking_garage/data/trial/rviz_run.csv)和[绕行路线](src/parking_garage/data/trial/rviz_route.csv)复查。下坡建图与跟踪实验使用不同的反馈方式，详见[下坡实验说明](src/parking_garage/README.md)。
-
-**适用范围**为已扫描的坡道及两端通道。当前优化器要求路线沿 X 方向单调前进，尚未覆盖掉头、倒车、任意车位导航或快速移动障碍物。测试数据来自仿真，不能直接用于实车。
+第一项测试检查随附轨迹，后两条命令依次重新生成 PCT 候选路线和可跟踪轨迹。以上步骤不会发出车辆控制指令。完成后执行 `GUI=true ./run.sh turns` 运行完整仿真。
 
 ## 其他实验
 
-以下命令独立于上坡演示。运行其他实验前请先关闭上坡仿真，并在每个新终端加载工作区。
+原双层地下停车场仍可用于 [RViz 点选 B1 目标并从 B2 上坡](src/parking_garage/UPHILL.md)，也可用于 [Cartographer 3D 建图与下坡回放](src/parking_garage/README.md)。
+
+运行下列独立实验前请先关闭停车场仿真，并在每个新终端加载工作区。
 
 ```bash
 source /opt/ros/humble/setup.bash

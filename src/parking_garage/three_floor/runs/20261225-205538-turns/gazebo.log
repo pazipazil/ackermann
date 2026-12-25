@@ -1,0 +1,177 @@
+[INFO] [launch]: All log files can be found below /home/l/.ros/log/2026-12-25-20-55-42-816100-l-134512
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [134547]
+[INFO] [gzserver-2]: process started with pid [134549]
+[INFO] [gzclient-3]: process started with pid [134551]
+[INFO] [spawn_entity.py-4]: process started with pid [134553]
+[INFO] [ekf_node-5]: process started with pid [134555]
+[INFO] [cmd_vel_stamper.py-6]: process started with pid [134557]
+[robot_state_publisher-1] [INFO] [1798203343.308763115] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-1] [INFO] [1798203343.308847492] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1798203343.308853323] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1798203343.308857150] [robot_state_publisher]: got segment camera_optical_link
+[robot_state_publisher-1] [INFO] [1798203343.308860777] [robot_state_publisher]: got segment gyro_link
+[robot_state_publisher-1] [INFO] [1798203343.308864093] [robot_state_publisher]: got segment laser_link
+[robot_state_publisher-1] [INFO] [1798203343.308867430] [robot_state_publisher]: got segment left_front_wheel_link
+[robot_state_publisher-1] [INFO] [1798203343.308870946] [robot_state_publisher]: got segment left_rear_wheel_link
+[robot_state_publisher-1] [INFO] [1798203343.308874332] [robot_state_publisher]: got segment left_steering_link
+[robot_state_publisher-1] [INFO] [1798203343.308877669] [robot_state_publisher]: got segment right_front_wheel_link
+[robot_state_publisher-1] [INFO] [1798203343.308880905] [robot_state_publisher]: got segment right_rear_wheel_link
+[robot_state_publisher-1] [INFO] [1798203343.308884311] [robot_state_publisher]: got segment right_steering_link
+[robot_state_publisher-1] [INFO] [1798203343.308887748] [robot_state_publisher]: got segment virtual_steer_link
+[gzclient-3] Gazebo multi-robot simulator, version 11.10.2
+[gzclient-3] Copyright (C) 2012 Open Source Robotics Foundation.
+[gzclient-3] Released under the Apache 2 License.
+[gzclient-3] http://gazebosim.org
+[gzclient-3]
+[gzserver-2] Gazebo multi-robot simulator, version 11.10.2
+[gzserver-2] Copyright (C) 2012 Open Source Robotics Foundation.
+[gzserver-2] Released under the Apache 2 License.
+[gzserver-2] http://gazebosim.org
+[gzserver-2]
+[spawn_entity.py-4] [INFO] [1798203343.562841100] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-4] [INFO] [1798203343.563118208] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-4] [INFO] [1798203343.564495882] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-4] [INFO] [1798203343.576650527] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-4] [INFO] [1798203343.576875087] [spawn_entity]: Waiting for service /spawn_entity
+[gzserver-2] [1;33m[Wrn] [gazebo_ros_init.cpp:178] [0m[1;33m
+[gzserver-2] #     # ####### ####### ###  #####  #######
+[gzserver-2] ##    # #     #    #     #  #     # #
+[gzserver-2] # #   # #     #    #     #  #       #
+[gzserver-2] #  #  # #     #    #     #  #       #####
+[gzserver-2] #   # # #     #    #     #  #       #
+[gzserver-2] #    ## #     #    #     #  #     # #
+[gzserver-2] #     # #######    #    ###  #####  #######
+[gzserver-2]
+[gzserver-2] This version of Gazebo, now called Gazebo classic, reaches end-of-life
+[gzserver-2] in January 2025. Users are highly encouraged to migrate to the new Gazebo
+[gzserver-2] using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration?utm_source=gazebo_ros_pkgs&utm_medium=cli)
+[gzserver-2]
+[gzserver-2] [0m[1;33m
+[gzserver-2] [0m[1;33m[0m[1;33m[0m[INFO] [1798203344.159441718] [audit.evaluation_only]: Publishing states of gazebo models at [/audit/model_states]
+[gzserver-2] [INFO] [1798203344.159907358] [audit.evaluation_only]: Publishing states of gazebo links at [/audit/link_states]
+[spawn_entity.py-4] [INFO] [1798203344.330427499] [spawn_entity]: Calling service /spawn_entity
+[gzserver-2] [1;32m[Msg] [0m[1;32mWaiting for master.[0m[1;32m
+[gzserver-2] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mConnected to gazebo master @ [0m[1;32mhttp://127.0.0.1:11694[0m[1;32m
+[gzserver-2] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mPublicized address: [0m[1;32m10.163.27.157[0m[1;32m
+[gzserver-2] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mLoading world file [[0m[1;32m/home/l/ackermann/src/parking_garage/three_floor/three.world[0m[1;32m][0m[1;32m
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <mu> exists due to fixed joint reduction overwriting previous value [0.5] with [1].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <mu2> exists due to fixed joint reduction overwriting previous value [0.5] with [1].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <mu> exists due to fixed joint reduction overwriting previous value [1] with [150].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <mu2> exists due to fixed joint reduction overwriting previous value [1] with [10].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <name> exists due to fixed joint reduction overwriting previous value [Gazebo/Black] with [Gazebo/Grey].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <mu> exists due to fixed joint reduction overwriting previous value [1] with [150].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <mu2> exists due to fixed joint reduction overwriting previous value [1] with [10].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <name> exists due to fixed joint reduction overwriting previous value [Gazebo/Black] with [Gazebo/Grey].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <mu> exists due to fixed joint reduction overwriting previous value [1] with [150].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <mu2> exists due to fixed joint reduction overwriting previous value [1] with [10].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <name> exists due to fixed joint reduction overwriting previous value [Gazebo/Black] with [Gazebo/Grey].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <mu> exists due to fixed joint reduction overwriting previous value [1] with [150].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <mu2> exists due to fixed joint reduction overwriting previous value [1] with [10].
+[gzserver-2] [1;33mWarning [parser_urdf.cc:1134][0m multiple inconsistent <name> exists due to fixed joint reduction overwriting previous value [Gazebo/Black] with [Gazebo/Grey].
+[gzserver-2] [1;33m[Wrn] [Event.cc:61] [0m[1;33mWarning: Deleting a connection right after creation. [0m[1;33mMake sure to save the ConnectionPtr from a Connect call
+[gzclient-3] [1;32m[Msg] [0m[1;32mWaiting for master.[0m[1;32m
+[gzclient-3] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mConnected to gazebo master @ [0m[1;32mhttp://127.0.0.1:11694[0m[1;32m
+[gzclient-3] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mPublicized address: [0m[1;32m10.163.27.157[0m[1;32m
+[gzclient-3] [1;31m[Err] [InsertModelWidget.cc:403] [0m[1;31mMissing [0m[1;31mmodel.config[0m[1;31m for model [0m[1;31m"/home/l/ackermann/src/parking_garage/three_floor/.ruff_cache"[0m[1;31m
+[gzclient-3] [0m[1;31m[Err] [InsertModelWidget.cc:403] [0m[1;31mMissing [0m[1;31mmodel.config[0m[1;31m for model [0m[1;31m"/home/l/ackermann/src/parking_garage/three_floor/__pycache__"[0m[1;31m
+[gzclient-3] [0m[1;31m[Err] [InsertModelWidget.cc:403] [0m[1;31mMissing [0m[1;31mmodel.config[0m[1;31m for model [0m[1;31m"/home/l/ackermann/src/parking_garage/three_floor/runs"[0m[1;31m
+[gzclient-3] [0m[1;31m[Err] [InsertModelWidget.cc:403] [0m[1;31mMissing [0m[1;31mmodel.config[0m[1;31m for model [0m[1;31m"/home/l/ackermann/install/ackermann_robot/share/ackermann_robot"[0m[1;31m
+[gzclient-3] [0m[1;31m[Err] [InsertModelWidget.cc:403] [0m[1;31mMissing [0m[1;31mmodel.config[0m[1;31m for model [0m[1;31m"/home/l/ackermann/install/ackermann_robot/share/ament_index"[0m[1;31m
+[gzclient-3] [0m[1;31m[Err] [InsertModelWidget.cc:403] [0m[1;31mMissing [0m[1;31mmodel.config[0m[1;31m for model [0m[1;31m"/home/l/ackermann/install/ackermann_robot/share/colcon-core"[0m[1;31m
+[gzclient-3] [0m[1;33m[Wrn] [ModelDatabase.cc:212] [0m[1;33mUnable to connect to model database using [[0m[1;33m//database.config[0m[1;33m]. Only locally installed models will be available.
+[gzserver-2] [0m[INFO] [1798203345.196548243] [depth_camera_controller]: Publishing camera info to [/depth_camera/camera_info]
+[gzserver-2] [INFO] [1798203345.197571416] [depth_camera_controller]: Publishing depth camera info to [/depth_camera/depth/camera_info]
+[gzserver-2] [INFO] [1798203345.197887817] [depth_camera_controller]: Publishing pointcloud to [/depth_camera/points]
+[spawn_entity.py-4] [INFO] [1798203345.205601903] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [ackermann_robot]
+[gzclient-3] [0m[1;33m[Wrn] [Event.cc:61] [0m[1;33mWarning: Deleting a connection right after creation. [0m[1;33mMake sure to save the ConnectionPtr from a Connect call
+[gzserver-2] [1;31m[Err] [WheelSlipPlugin.cc:315] [0m[1;31mFound wheel normal force [[0m[1;31m0[0m[1;31m], which is not positive[0m[1;31m in link named [[0m[1;31mleft_front_wheel_link[0m[1;31m] in model [[0m[1;31mackermann_robot[0m[1;31m][0m[1;31m
+[gzserver-2] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [WheelSlipPlugin.cc:315] [0m[1;31mFound wheel normal force [[0m[1;31m0[0m[1;31m], which is not positive[0m[1;31m in link named [[0m[1;31mright_front_wheel_link[0m[1;31m] in model [[0m[1;31mackermann_robot[0m[1;31m][0m[1;31m
+[gzserver-2] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [WheelSlipPlugin.cc:315] [0m[1;31mFound wheel normal force [[0m[1;31m0[0m[1;31m], which is not positive[0m[1;31m in link named [[0m[1;31mleft_rear_wheel_link[0m[1;31m] in model [[0m[1;31mackermann_robot[0m[1;31m][0m[1;31m
+[gzserver-2] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [WheelSlipPlugin.cc:315] [0m[1;31mFound wheel normal force [[0m[1;31m0[0m[1;31m], which is not positive[0m[1;31m in link named [[0m[1;31mright_rear_wheel_link[0m[1;31m] in model [[0m[1;31mackermann_robot[0m[1;31m][0m[1;31m
+[gzserver-2] [0m[1;31m[0m[1;31m[0m[1;31m[Err] [WheelSlipPlugin.cc:329] [0m[1;31mNo ODE links and surfaces found, plugin is disabled[0m[1;31m
+[gzserver-2] [0m[1;31m[0m[1;31m[0m[INFO] [1798203345.338263905] [wheel_slip_controller]: Missing <wheel_spin_tolerance>, defaults to 0.001000
+[gzserver-2] [INFO] [1798203345.338307907] [wheel_slip_controller]: Missing <publisher_update_rate>, defaults to 100.000000
+[gzserver-2] [INFO] [1798203345.351342557] [gazebo_ros2_control]: Loading gazebo_ros2_control plugin
+[INFO] [spawn_entity.py-4]: process has finished cleanly [pid 134553]
+[gzserver-2] [INFO] [1798203345.354350358] [gazebo_ros2_control]: Starting gazebo_ros2_control plugin in namespace: /
+[gzserver-2] [INFO] [1798203345.354385273] [gazebo_ros2_control]: Starting gazebo_ros2_control plugin in ros 2 node: gazebo_ros2_control
+[INFO] [spawner-7]: process started with pid [134732]
+[gzserver-2] [INFO] [1798203345.356964924] [gazebo_ros2_control]: connected to service!! robot_state_publisher
+[gzserver-2] [INFO] [1798203345.357609559] [gazebo_ros2_control]: Received urdf from param server, parsing...
+[gzserver-2] [INFO] [1798203345.357654122] [gazebo_ros2_control]: Loading parameter files /home/l/ackermann/install/ackermann_robot/share/ackermann_robot/config/ackermann_controllers_ekf.yaml
+[gzserver-2] [INFO] [1798203345.364508912] [gazebo_ros2_control]: Loading joint: left_rear_wheel_joint
+[gzserver-2] [INFO] [1798203345.364535181] [gazebo_ros2_control]: 	State:
+[gzserver-2] [INFO] [1798203345.364541643] [gazebo_ros2_control]: 		 position
+[gzserver-2] [INFO] [1798203345.364547444] [gazebo_ros2_control]: 		 velocity
+[gzserver-2] [INFO] [1798203345.364552103] [gazebo_ros2_control]: 	Command:
+[gzserver-2] [INFO] [1798203345.364575146] [gazebo_ros2_control]: 		 velocity
+[gzserver-2] [INFO] [1798203345.364686254] [gazebo_ros2_control]: Loading joint: right_rear_wheel_joint
+[gzserver-2] [INFO] [1798203345.364694339] [gazebo_ros2_control]: 	State:
+[gzserver-2] [INFO] [1798203345.364698998] [gazebo_ros2_control]: 		 position
+[gzserver-2] [INFO] [1798203345.364703756] [gazebo_ros2_control]: 		 velocity
+[gzserver-2] [INFO] [1798203345.364707844] [gazebo_ros2_control]: 	Command:
+[gzserver-2] [INFO] [1798203345.364715448] [gazebo_ros2_control]: 		 velocity
+[gzserver-2] [INFO] [1798203345.364769990] [gazebo_ros2_control]: Loading joint: left_steering_joint
+[gzserver-2] [INFO] [1798203345.364776613] [gazebo_ros2_control]: 	State:
+[gzserver-2] [INFO] [1798203345.364781341] [gazebo_ros2_control]: 		 position
+[gzserver-2] [INFO] [1798203345.364786120] [gazebo_ros2_control]: 		 velocity
+[gzserver-2] [INFO] [1798203345.364790318] [gazebo_ros2_control]: 	Command:
+[gzserver-2] [INFO] [1798203345.364794676] [gazebo_ros2_control]: 		 position
+[gzserver-2] [INFO] [1798203345.364926743] [gazebo_ros2_control]: Loading joint: right_steering_joint
+[gzserver-2] [INFO] [1798203345.364937082] [gazebo_ros2_control]: 	State:
+[gzserver-2] [INFO] [1798203345.364941641] [gazebo_ros2_control]: 		 position
+[gzserver-2] [INFO] [1798203345.364946210] [gazebo_ros2_control]: 		 velocity
+[gzserver-2] [INFO] [1798203345.364950257] [gazebo_ros2_control]: 	Command:
+[gzserver-2] [INFO] [1798203345.364954735] [gazebo_ros2_control]: 		 position
+[gzserver-2] [INFO] [1798203345.365052568] [resource_manager]: Initialize hardware 'GazeboSystem'
+[gzserver-2] [INFO] [1798203345.365168926] [resource_manager]: Successful initialization of hardware 'GazeboSystem'
+[gzserver-2] [INFO] [1798203345.365228156] [resource_manager]: 'configure' hardware 'GazeboSystem'
+[gzserver-2] [INFO] [1798203345.365234849] [resource_manager]: Successful 'configure' of hardware 'GazeboSystem'
+[gzserver-2] [INFO] [1798203345.365239387] [resource_manager]: 'activate' hardware 'GazeboSystem'
+[gzserver-2] [INFO] [1798203345.365243265] [resource_manager]: Successful 'activate' of hardware 'GazeboSystem'
+[gzserver-2] [INFO] [1798203345.365306623] [gazebo_ros2_control]: Loading controller_manager
+[gzserver-2] [WARN] [1798203345.377883196] [gazebo_ros2_control]:  Desired controller update period (0.005 s) is slower than the gazebo simulation period (0.001 s).
+[gzserver-2] [INFO] [1798203345.378083861] [gazebo_ros2_control]: Loaded gazebo_ros2_control.
+[gzserver-2] [INFO] [1798203345.572761119] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-7] [INFO] [1798203345.602684680] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[gzserver-2] [INFO] [1798203345.603809653] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[gzserver-2] [INFO] [1798203345.604206304] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-7] [INFO] [1798203345.623186054] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [spawner-7]: process has finished cleanly [pid 134732]
+[INFO] [spawner-8]: process started with pid [134768]
+[gzserver-2] [INFO] [1798203345.997459545] [controller_manager]: Loading controller 'ackermann_steering_controller'
+[spawner-8] [INFO] [1798203346.028223227] [spawner_ackermann_steering_controller]: [94mLoaded [1mackermann_steering_controller[0m
+[gzserver-2] [INFO] [1798203346.029363247] [controller_manager]: Configuring controller 'ackermann_steering_controller'
+[gzserver-2] [INFO] [1798203346.029548373] [ackermann_steering_controller]: Ackermann odom configure successful
+[gzserver-2] [INFO] [1798203346.035970615] [ackermann_steering_controller]: configure successful
+[spawner-8] [INFO] [1798203346.051016594] [spawner_ackermann_steering_controller]: [92mConfigured and activated [1mackermann_steering_controller[0m
+[INFO] [spawner-8]: process has finished cleanly [pid 134768]
+[robot_state_publisher-1] [INFO] [1798203580.167465967] [rclcpp]: signal_handler(signum=2)
+[ekf_node-5] [INFO] [1798203580.167455296] [rclcpp]: signal_handler(signum=2)
+[gzclient-3] [0m[1;33m[Wrn] [Event.cc:61] [0m[1;33mWarning: Deleting a connection right after creation. [0m[1;33mMake sure to save the ConnectionPtr from a Connect call
+[cmd_vel_stamper.py-6] Traceback (most recent call last):
+[cmd_vel_stamper.py-6]   File "/home/l/ackermann/install/ackermann_robot/lib/ackermann_robot/cmd_vel_stamper.py", line 41, in <module>
+[cmd_vel_stamper.py-6]     main()
+[cmd_vel_stamper.py-6]   File "/home/l/ackermann/install/ackermann_robot/lib/ackermann_robot/cmd_vel_stamper.py", line 36, in main
+[cmd_vel_stamper.py-6]     rclpy.spin(node)
+[cmd_vel_stamper.py-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[cmd_vel_stamper.py-6]     executor.spin_once()
+[cmd_vel_stamper.py-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 773, in spin_once
+[cmd_vel_stamper.py-6]     self._spin_once_impl(timeout_sec)
+[cmd_vel_stamper.py-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 762, in _spin_once_impl
+[cmd_vel_stamper.py-6]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[cmd_vel_stamper.py-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 745, in wait_for_ready_callbacks
+[cmd_vel_stamper.py-6]     return next(self._cb_iter)
+[cmd_vel_stamper.py-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 646, in _wait_for_ready_callbacks
+[cmd_vel_stamper.py-6]     raise ExternalShutdownException()
+[cmd_vel_stamper.py-6] rclpy.executors.ExternalShutdownException
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 134547]
+[INFO] [ekf_node-5]: process has finished cleanly [pid 134555]
+[ERROR] [cmd_vel_stamper.py-6]: process has died [pid 134557, exit code 1, cmd '/home/l/ackermann/install/ackermann_robot/lib/ackermann_robot/cmd_vel_stamper.py --ros-args -r __node:=cmd_vel_stamper --params-file /tmp/launch_params_mq4l_rpa'].
+[INFO] [gzclient-3]: process has finished cleanly [pid 134551]
+[gzclient-3] [0m[1;32m[0m[1;32m[0m[1;36m[0m[1;32m[0m
+[gzclient-3] [0m[1;33m[0m[1;31m[0m
+[INFO] [gzserver-2]: process has finished cleanly [pid 134549]
+[gzserver-2] [0m[1;32m[0m[1;32m[0m[1;36m[0m[1;32m[0m
+[gzserver-2] [1;33m[0m[1;31m[0m

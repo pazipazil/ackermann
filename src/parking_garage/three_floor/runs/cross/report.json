@@ -1,0 +1,31 @@
+{
+  "passed": false,
+  "checks": {
+    "start": true,
+    "continuous": true,
+    "progress": true,
+    "turns": true,
+    "route": true,
+    "goal": false,
+    "heading": true,
+    "parked": true
+  },
+  "ramp_y_m": [
+    10.380855876862059,
+    -11.953986055398456
+  ],
+  "middle_yaw_span_deg": 180.16701549177427,
+  "planned_m": 102.44218118673675,
+  "measured_m": 101.64879562354724,
+  "min_planned_radius_m": 2.2761122787270573,
+  "peak_route_distance_m": 0.2594934705644977,
+  "p95_route_distance_m": 0.1760113225249851,
+  "end_xyz_m": [
+    0.1296184272246937,
+    -0.27607308565547634,
+    4.696212762003839
+  ],
+  "goal_xy_error_m": 0.30498735268784344,
+  "yaw_error_deg": 3.562993535051329,
+  "stop_drift_m": 0.0001010384643561757
+}
