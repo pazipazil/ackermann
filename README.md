@@ -4,13 +4,13 @@
 
 [三层停车场指南](src/parking_garage/three_floor/README.md) · [Gazebo 场景](src/parking_garage/three_floor/three.world) · [三维点云](src/parking_garage/three_floor/parking_garage.pcd) · [测试记录](src/parking_garage/three_floor/runs/)
 
-## 跨层导航演示
+## Gazebo 跨层导航实测录屏
 
-[![点击查看完整视频。小车从一层起步，在二层连续掉头，沿第二条坡道驶上三层并停车。](src/parking_garage/three_floor/video/preview.gif)](https://raw.githubusercontent.com/pazipazil/ackermann/main/src/parking_garage/three_floor/video/ackermann-3d-web.mp4)
+[![Gazebo 原速录屏片段，小车从一层转入第一条坡道。点击下载完整视频。](src/parking_garage/three_floor/video/preview.gif)](https://raw.githubusercontent.com/pazipazil/ackermann/main/src/parking_garage/three_floor/video/gazebo-live.mp4)
 
-**[观看或下载完整 MP4](https://raw.githubusercontent.com/pazipazil/ackermann/main/src/parking_garage/three_floor/video/ackermann-3d-web.mp4)** · 1 分 15 秒 · 720p · 中文解说与可选字幕
+**[下载完整 Gazebo 录屏（MP4）](https://raw.githubusercontent.com/pazipazil/ackermann/main/src/parking_garage/three_floor/video/gazebo-live.mp4)** · 约 4 分钟 · 1600 × 900 · 25 帧/秒 · 无声
 
-上方动图为静音加速预览。完整视频根据 [Gazebo 实测轨迹](src/parking_garage/three_floor/runs/20261225-203557-turns/truth.csv) 重渲染，青线表示规划路线，右上角的橙色圆点表示车辆位置。若浏览器提示下载，保存后用本地播放器打开即可。
+本次录屏从一层起步前持续到三层停车后。小车沿北侧坡道上二层，连续两次掉头后驶上三层，累计行驶 106.26 米，停车时后轴中心距目标 10.0 厘米。画面直接采集自 Gazebo Classic 客户端，跟车镜头保留了原始界面、仿真时钟与实时因子。上方动图截取了第一段上坡过程。
 
 ## 三组测试的分层轨迹
 
