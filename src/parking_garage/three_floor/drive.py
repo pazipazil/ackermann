@@ -1,6 +1,7 @@
 """Track the three-deck route using lidar, IMU and wheel odometry."""
 
 import sys
+import json
 import time
 import contextlib
 from pathlib import Path
@@ -19,6 +20,17 @@ from localize import Localizer
 from steering import RMIN
 
 clock = time.monotonic
+
+
+def replan_target(filename):
+    f = Path(filename).with_name("goal.json")
+    if not f.exists():
+        return {}
+    target = json.loads(f.read_text())
+    return dict(
+        floor=target["floor"],
+        goal=(target["x"], target["y"], np.deg2rad(target["yaw_deg"] % 360)),
+    )
 
 
 def main():
@@ -94,6 +106,9 @@ def main():
                         path = build(
                             path,
                             np.asarray(cloud.points),
+                            **replan_target(
+                                sys.argv[1] if len(sys.argv) > 1 else ROOT / "drive.csv"
+                            ),
                             obstacles=[(*center, 0.0, radius)],
                         )
                     if len(sys.argv) > 1:

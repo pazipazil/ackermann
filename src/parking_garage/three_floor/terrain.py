@@ -67,14 +67,14 @@ def ramps():
     return result
 
 
-def select(reference):
+def select(reference, count=2):
     # Extract the two crossings (including their side) from the PCT solution.
     z = reference[:, 2]
     if not np.isfinite(reference).all() or np.any(np.maximum.accumulate(z) - z > 0.22):
         raise ValueError("Invalid or reversing height profile")
     available = ramps()
     chosen = []
-    for i in range(2):
+    for i in range(count):
         mid = reference[
             (reference[:, 2] > LEVELS[i] + 0.55)
             & (reference[:, 2] < LEVELS[i + 1] - 0.55)

@@ -12,12 +12,17 @@ from steering import RMIN
 
 
 def build(
-    reference, points, start=(0.0, 0.0, np.pi / 2), goal=(0.0, 0.0, np.pi), obstacles=()
+    reference,
+    points,
+    start=(0.0, 0.0, np.pi / 2),
+    goal=(0.0, 0.0, np.pi),
+    obstacles=(),
+    floor=3,
 ):
-    links = select(reference)
+    links = select(reference, floor - 1)
     segments = []
     landings = []
-    for level, z in enumerate(LEVELS):
+    for level, z in enumerate(LEVELS[:floor]):
         d = clearance(points, level, links)
         for x, y, h, radius in obstacles:
             if abs(z - h) > 0.2:
@@ -29,7 +34,7 @@ def build(
         if level:
             r = links[level - 1]
             start = (*r.exit[:2], r.heading)
-        if level < 2:
+        if level < len(links):
             r = links[level]
             target = (*r.entry[:2], r.heading)
         else:
@@ -46,7 +51,7 @@ def build(
         print("Clearance", margin(d, flat))
         landings.append(d)
         segments.append(np.c_[flat[:, :2], np.full(len(flat), z)])
-        if level < 2:
+        if level < len(links):
             segments.append(
                 np.linspace(
                     r.entry, r.exit, round(np.linalg.norm(r.exit - r.entry) / 0.05) + 1

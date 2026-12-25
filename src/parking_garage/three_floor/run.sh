@@ -6,7 +6,9 @@ source ./env.sh
 case "${1:-turns}" in
     turns|crate) flags=(); prefix="" ;;
     cross) flags=(--cross); prefix=cross_ ;;
-    *) echo "Usage: $0 [turns|cross|crate]" >&2; exit 2 ;;
+    goal) [[ $# == 5 ]] || { echo "Usage: $0 goal FLOOR X Y YAW_DEG" >&2; exit 2; } ;;
+    pick) [[ $# == 2 ]] || { echo "Usage: $0 pick FLOOR" >&2; exit 2; } ;;
+    *) echo "Usage: $0 turns|cross|crate|pick FLOOR|goal FLOOR X Y YAW_DEG" >&2; exit 2 ;;
 esac
 mode=${1:-turns}
 exec 9>"/tmp/ackermann-three-$ROS_DOMAIN_ID.lock"
@@ -19,10 +21,14 @@ out="runs/$(date +%Y%m%d-%H%M%S)-$mode"
 mkdir -p runs
 mkdir "$out"
 echo "Logs: $here/$out"
-./test.sh "${flags[@]}" >"$out/pct.log" 2>&1 || { tail -20 "$out/pct.log"; exit 1; }
-python route.py "${flags[@]}"
-cp "${prefix}drive.csv" "$out/drive.csv"
-cp "${prefix}candidate.csv" "$out/candidate.csv"
+if [[ "$mode" == goal || "$mode" == pick ]]; then
+    python -u goal.py "$out" "${@:2}" | tee "$out/pct.log"
+else
+    ./test.sh "${flags[@]}" >"$out/pct.log" 2>&1 || { tail -20 "$out/pct.log"; exit 1; }
+    python route.py "${flags[@]}"
+    cp "${prefix}drive.csv" "$out/drive.csv"
+    cp "${prefix}candidate.csv" "$out/candidate.csv"
+fi
 setsid ./sim.sh "${GUI:-false}" >"$out/gazebo.log" 2>&1 &
 sim=$!
 cleanup() {

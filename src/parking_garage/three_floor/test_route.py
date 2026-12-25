@@ -38,6 +38,20 @@ class Garage(unittest.TestCase):
         with self.assertRaises(ValueError):
             select(back)
 
+    def test_deck_count(self):
+        path = np.loadtxt(ROOT / "drive.csv", delimiter=",")
+        for floor in (1, 2, 3):
+            partial = path[path[:, 2] <= LEVELS[floor - 1]]
+            self.assertEqual(len(select(partial, floor - 1)), floor - 1)
+
+    def test_user_goal(self):
+        from goal import destination
+
+        np.testing.assert_allclose(destination(2, 4, 5, -180), [4, 5, np.pi])
+        for pose in [(0, 4, 5, 0), (1, 0, 0, 0), (3, 30, 0, 0), (2, 0, 0, np.nan)]:
+            with self.assertRaises(ValueError):
+                destination(*pose)
+
     def test_blocked_goal(self):
         with self.assertRaises(ValueError):
             search((0.0, 0.0, 0.0), (4.0, 0.0, 0.0), np.zeros((800, 640)))

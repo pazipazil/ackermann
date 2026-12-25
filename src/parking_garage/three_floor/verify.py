@@ -15,11 +15,20 @@ def verify(folder):
     ]
     xyz = obs[:, 1:4]
     dist, index = cKDTree(path[:, :3]).query(xyz)
-    goal = np.linalg.norm(xyz[-1, :2] - path[-1, :2])
+    custom = (folder / "goal.json").exists()
+    target = (
+        json.loads((folder / "goal.json").read_text())
+        if custom
+        else dict(floor=3, x=0, y=0, yaw_deg=180)
+    )
+    floor = target["floor"]
+    goal = np.linalg.norm(xyz[-1, :2] - [target["x"], target["y"]])
     stopped = xyz[obs[:, 0] > obs[-1, 0] - 0.45]
     drift = np.linalg.norm(stopped - stopped[-1], axis=1).max()
-    err_yaw = np.degrees(np.angle(np.exp(1j * (obs[-1, 4] - np.pi))))
-    ramps = select(path)
+    err_yaw = np.degrees(
+        np.angle(np.exp(1j * (obs[-1, 4] - np.deg2rad(target["yaw_deg"] % 360))))
+    )
+    ramps = select(path, floor - 1)
     crossings = []
     for i, ramp in enumerate(ramps):
         lo, hi = LEVELS[i : i + 2]
@@ -31,18 +40,19 @@ def verify(folder):
             raise ValueError("Wrong ramp")
     middle = (xyz[:, 2] > 2.25) & (xyz[:, 2] < 2.45)
     middle_heading = np.unwrap(obs[middle, 4])
-    turn = np.degrees(np.ptp(middle_heading))
-    switch = np.sign(crossings[0]) != np.sign(crossings[1])
+    turn = np.degrees(np.ptp(middle_heading)) if len(middle_heading) else 0.0
+    switch = len(crossings) == 2 and np.sign(crossings[0]) != np.sign(crossings[1])
     checks = dict(
         start=np.linalg.norm(xyz[0] - path[0, :3]) < 0.15,
         continuous=np.max(np.linalg.norm(np.diff(xyz, axis=0), axis=1)) < 0.25,
         progress=index[-1] >= len(path) - 7 and np.diff(index).min() > -5,
-        turns=turn > (150 if switch else 335),
         route=dist.max() < 0.5,
-        goal=goal < 0.25 and abs(xyz[-1, 2] - LEVELS[-1]) < 0.10,
+        goal=goal < 0.25 and abs(xyz[-1, 2] - LEVELS[floor - 1]) < 0.10,
         heading=abs(err_yaw) < 20,
         parked=obs[-1, 0] - control[-1, 0] > 0.5 and len(stopped) >= 4 and drift < 0.02,
     )
+    if not custom:
+        checks["turns"] = turn > (150 if switch else 335)
     result = dict(
         passed=all(checks.values()),
         checks={k: bool(v) for k, v in checks.items()},
@@ -50,7 +60,7 @@ def verify(folder):
         middle_yaw_span_deg=turn,
         planned_m=np.linalg.norm(np.diff(path[:, :3], axis=0), axis=1).sum(),
         measured_m=np.linalg.norm(np.diff(xyz, axis=0), axis=1).sum(),
-        min_planned_radius_m=1 / max(abs(path[:, 4])),
+        min_planned_radius_m=1 / max(abs(path[:, 4])) if np.any(path[:, 4]) else None,
         peak_route_distance_m=dist.max(),
         p95_route_distance_m=np.percentile(dist, 95),
         end_xyz_m=xyz[-1].tolist(),
