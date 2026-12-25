@@ -1,0 +1,10 @@
+/build/
+/install/
+/log/
+**/build/
+**/install/
+__pycache__/
+.ruff_cache/
+*.pyc
+*.so
+simulation.log

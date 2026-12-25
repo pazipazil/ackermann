@@ -1,0 +1,205 @@
+Panels:
+- Class: rviz_common/Displays
+  Help Height: 78
+  Name: Displays
+  Property Tree Widget:
+    Expanded: []
+    Splitter Ratio: 0.84
+  Tree Height: 600
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Alpha: 0.5
+    Cell Size: 1
+    Color: 160; 160; 164
+    Enabled: false
+    Line Style:
+      Line Width: 0.03
+      Value: Lines
+    Name: Grid
+    Normal Cell Count: 0
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0
+    Plane: XY
+    Plane Cell Count: 20
+    Reference Frame: <Fixed Frame>
+    Value: false
+  - Alpha: 0.23
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 15
+      Min Value: -15
+      Value: true
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz_default_plugins/PointCloud2
+    Color: 135; 161; 190
+    Color Transformer: FlatColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Min Color: 0; 0; 0
+    Name: Raw Point Cloud
+    Position Transformer: XYZ
+    Queue Size: 1
+    Selectable: true
+    Size (Pixels): 1
+    Size (m): 0.01
+    Style: Points
+    Topic:
+      Depth: 1
+      Durability Policy: Transient Local
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /global_points
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Alpha: 0.48
+    Autocompute Intensity Bounds: false
+    Autocompute Value Bounds:
+      Max Value: 50
+      Min Value: 0
+      Value: false
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz_default_plugins/PointCloud2
+    Color: 115; 185; 230
+    Color Transformer: FlatColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 50; 50
+    Min Color: 50; 255; 50
+    Name: Tomogram (traversability)
+    Position Transformer: XYZ
+    Queue Size: 1
+    Selectable: true
+    Size (Pixels): 2
+    Size (m): 0.05
+    Style: Points
+    Topic:
+      Depth: 1
+      Durability Policy: Transient Local
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /tomogram
+    Use Fixed Frame: true
+    Use rainbow: false
+    Value: true
+  - Class: rviz_default_plugins/Path
+    Alpha: 1
+    Buffer Length: 1
+    Color: 255; 225; 60
+    Enabled: true
+    Head Diameter: 0.3
+    Head Length: 0.2
+    Length: 0.3
+    Line Style: Billboards
+    Line Width: 0.15
+    Name: Planned Path
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0
+    Pose Color: 255; 85; 255
+    Pose Style: None
+    Queue Size: 1
+    Radius: 0.03
+    Shaft Diameter: 0.1
+    Shaft Length: 0.1
+    Topic:
+      Depth: 1
+      Durability Policy: Transient Local
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /pct_path
+    Use Fixed Frame: true
+    Value: true
+  - Class: rviz_default_plugins/Marker
+    Enabled: true
+    Name: Markers (start/end/path)
+    Namespaces:
+      pct: false
+      pct_clicks: true
+    Queue Size: 5
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /pct_marker
+    Use Fixed Frame: true
+    Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 19; 28; 42
+    Default Light: true
+    Fixed Frame: map
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+    Line color: 128; 128; 0
+  - Class: rviz_default_plugins/SetInitialPose
+    Covariance x: 0.25
+    Covariance y: 0.25
+    Covariance yaw: 0.06853891909122467
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /initialpose
+  - Class: rviz_default_plugins/SetGoal
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /goal_pose
+  - Class: rviz_default_plugins/PublishPoint
+    Single click: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /clicked_point
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 14.5
+      Pitch: 0.23
+      Yaw: 4.9
+      Focal Point:
+        X: -9
+        Y: 0
+        Z: 2.7
+      Target Frame: <Fixed Frame>
+      Name: Current View
+      Value: Orbit (rviz_default_plugins)
+    Saved: null
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+Window Geometry:
+  Width: 1560
+  Height: 930
+  X: 90
+  Y: 80

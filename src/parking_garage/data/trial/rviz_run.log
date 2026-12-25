@@ -1,0 +1,70 @@
+[INFO] [1798197331.715534914] [spawn_entity]: Spawn Entity started
+[INFO] [1798197331.715884245] [spawn_entity]: Loading entity XML from file /home/l/ackermann/src/parking_garage/obstacle.sdf
+[INFO] [1798197331.716283796] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[INFO] [1798197331.716518971] [spawn_entity]: Waiting for service /spawn_entity
+[INFO] [1798197333.471613750] [spawn_entity]: Calling service /spawn_entity
+[INFO] [1798197334.568915213] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [temporary_crate]
+[INFO] [1798197335.299666360] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1798197335.299780766] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1798197335.359394771] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1798197337.300979164] [garage_navigation]: LOCALIZING
+[INFO] [1798197337.318604895] [garage_navigation]: READY: select B1 with Publish Point
+[INFO] [1798197361.417287874] [garage_navigation]: SELECTING
+[INFO] [1798197361.418732484] [garage_navigation]: PLANNING
+Diagonal heuristic is used
+Astar initialized, max_x: 129, max_y: 303, max_layers: 4, time elapsed: 3.510000 ms
+max layers: 4, max_x: 129, max_y: 303
+slices 1 2
+start searching
+path found, time elapsed: 0.460000 ms
+num segs: 19, new interval: 10.368421
+tau: 0.384016
+x0:          64 6.12323e-17           0         258          -1           0
+xN:          61 6.12323e-17           0          61          -1           0
+shape: 172, 6
+smooth height
+Optimization finished for N = 20 at iteration 9, time elapsed: 13.304000 ms, cost: 0.105381
+length 29.911 m, radius required 1.291 m, achieved 158.390 m, max inner steering 0.004 rad
+[INFO] [1798197361.973268307] [garage_navigation]: TRACKING
+[INFO] [1798197361.974584935] [garage_navigation]: LOCALIZING
+[INFO] [1798197362.019071094] [garage_navigation]: TRACKING
+[INFO] [1798197362.019715436] [garage_navigation]: XYZ [29.903 -0.158 -2.767], error 0.001
+[INFO] [1798197364.019959607] [garage_navigation]: XYZ [28.916 -0.161 -2.757], error 0.013
+[INFO] [1798197366.069154509] [garage_navigation]: XYZ [27.881 -0.167 -2.753], error 0.017
+[INFO] [1798197368.118834537] [garage_navigation]: XYZ [26.836 -0.173 -2.757], error 0.012
+[INFO] [1798197370.119340504] [garage_navigation]: XYZ [25.823 -0.186 -2.757], error 0.007
+[INFO] [1798197372.169580196] [garage_navigation]: XYZ [24.786 -0.203 -2.756], error 0.005
+[INFO] [1798197374.168992896] [garage_navigation]: XYZ [23.78  -0.217 -2.756], error 0.010
+[INFO] [1798197376.218841228] [garage_navigation]: XYZ [22.767 -0.233 -2.737], error 0.020
+[INFO] [1798197378.269371575] [garage_navigation]: XYZ [21.804 -0.246 -2.624], error 0.019
+[INFO] [1798197380.269240944] [garage_navigation]: XYZ [20.859 -0.259 -2.48 ], error 0.017
+[INFO] [1798197381.269686563] [garage_navigation]: Obstacle (14.180956146494857, 15.090956146494857, -0.46066717773963245, 0.2752363744247307)
+length 20.882 m, radius required 1.291 m, achieved 2.112 m, max inner steering 0.309 rad
+[INFO] [1798197381.984942260] [garage_navigation]: DETOUR
+[INFO] [1798197381.985710333] [garage_navigation]: LOCALIZING
+[INFO] [1798197382.019008359] [garage_navigation]: DETOUR
+[INFO] [1798197382.269220759] [garage_navigation]: XYZ [20.287 -0.271 -2.39 ], error 0.017
+[INFO] [1798197384.319485606] [garage_navigation]: XYZ [19.319 -0.23  -2.241], error 0.017
+[INFO] [1798197386.368979937] [garage_navigation]: XYZ [18.378 -0.032 -2.089], error 0.012
+[INFO] [1798197388.369495166] [garage_navigation]: XYZ [17.497  0.323 -1.929], error 0.010
+[INFO] [1798197390.419148297] [garage_navigation]: XYZ [16.595  0.74  -1.776], error 0.029
+[INFO] [1798197392.420812702] [garage_navigation]: XYZ [15.664  0.978 -1.64 ], error 0.005
+[INFO] [1798197394.423422709] [garage_navigation]: XYZ [14.699  1.008 -1.496], error 0.028
+[INFO] [1798197396.423980362] [garage_navigation]: XYZ [13.721  0.949 -1.345], error 0.019
+[INFO] [1798197398.472911814] [garage_navigation]: XYZ [12.775  0.69  -1.194], error 0.033
+[INFO] [1798197400.519643109] [garage_navigation]: XYZ [11.904  0.23  -1.054], error 0.050
+[INFO] [1798197402.522862469] [garage_navigation]: XYZ [11.053 -0.195 -0.912], error 0.020
+[INFO] [1798197404.571123647] [garage_navigation]: XYZ [10.14  -0.45  -0.758], error 0.025
+[INFO] [1798197406.619046369] [garage_navigation]: XYZ [ 9.171 -0.541 -0.601], error 0.020
+[INFO] [1798197408.669144359] [garage_navigation]: XYZ [ 8.19  -0.554 -0.454], error 0.011
+[INFO] [1798197410.719048270] [garage_navigation]: XYZ [ 7.182 -0.545 -0.303], error 0.017
+[INFO] [1798197412.768618410] [garage_navigation]: XYZ [ 6.18  -0.54  -0.155], error 0.019
+[INFO] [1798197414.769935610] [garage_navigation]: XYZ [ 5.215 -0.543 -0.018], error 0.016
+[INFO] [1798197416.818711592] [garage_navigation]: XYZ [ 4.198 -0.556  0.066], error 0.004
+[INFO] [1798197418.818773744] [garage_navigation]: XYZ [ 3.176 -0.566  0.072], error 0.015
+[INFO] [1798197420.868654088] [garage_navigation]: XYZ [ 2.133 -0.577  0.07 ], error 0.011
+[INFO] [1798197422.918759072] [garage_navigation]: XYZ [ 1.092 -0.575  0.065], error 0.008
+[INFO] [1798197424.968936288] [garage_navigation]: XYZ [ 0.483 -0.573  0.064], error 0.002
+[INFO] [1798197427.018590827] [garage_navigation]: XYZ [ 0.309 -0.573  0.063], error 0.015
+[INFO] [1798197427.068332986] [garage_navigation]: Goal error 0.102 m, pose [ 0.3062082  -0.57287748  0.06302841]
+[INFO] [1798197427.068725076] [garage_navigation]: ARRIVED

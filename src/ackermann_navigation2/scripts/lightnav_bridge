@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Send LightNav-0.5 predictions to Nav2 as bounded local goals."""
+import base64
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+import json
+import math
+
+from action_msgs.msg import GoalStatus
+import cv2
+from cv_bridge import CvBridge
+from nav2_msgs.action import NavigateToPose
+import rclpy
+from rclpy.action import ActionClient
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from rclpy.time import Time
+from sensor_msgs.msg import Image
+from std_msgs.msg import String
+from tf2_ros import Buffer, TransformException, TransformListener
+
+
+class LightNavClient:
+    def __init__(self, uri):
+        self.uri = uri
+        self.connection = None
+        self.sequence = 0
+
+    def request(self, action, **data):
+        self.connection.send(json.dumps({"action": action, "data": data}))
+        reply = json.loads(self.connection.recv())
+        result = reply["data"]
+        if reply.get("action") != action or result.get("rc") != 0:
+            raise RuntimeError(f"LightNav {action}: {result.get('msg', reply)}")
+        return result
+
+    def close(self):
+        if self.connection is not None:
+            self.connection.close(timeout=1)
+            self.connection = None
+
+    def predict(self, image, instruction, reset):
+        import websocket
+
+        try:
+            if self.connection is None:
+                self.connection = websocket.create_connection(self.uri, timeout=15)
+                self.request("login", clientId="ackermann-sim")
+                reset = True
+            if reset:
+                self.request("reset", camera="pinhole")
+                self.sequence = 0
+            self.sequence += 1
+            return self.request("next", seq=self.sequence, image=image, instruction=instruction)
+        except Exception:
+            self.close()
+            raise
+
+
+class LightNavBridge(Node):
+    def __init__(self):
+        super().__init__("lightnav_bridge")
+        uri = self.declare_parameter("server_url", "ws://127.0.0.1:8050").value
+        camera_topic = self.declare_parameter("camera_topic", "/depth_camera/image_raw").value
+        self.base_frame = self.declare_parameter("base_frame", "base_footprint").value
+        self.goal_frame = self.declare_parameter("goal_frame", "map").value
+        self.behavior_tree = self.declare_parameter("behavior_tree", "").value
+        self.max_segments = self.declare_parameter("max_segments", 30).value
+        self.navigation = ActionClient(self, NavigateToPose, "navigate_to_pose")
+        self.tf = Buffer()
+        self.tf_listener = TransformListener(self.tf, self)
+        self.cv_bridge = CvBridge()
+        self.model = LightNavClient(uri)
+        self.worker = ThreadPoolExecutor(max_workers=1)
+        self.images = deque(maxlen=60)
+        self.instruction = ""
+        self.reset_model = False
+        self.pending = None
+        self.goal_handle = None
+        self.navigating = False
+        self.cancel_requested = False
+        self.segments = 0
+        self.status = self.create_publisher(String, "lightnav/status", 10)
+        self.create_subscription(Image, camera_topic, self.on_image, qos_profile_sensor_data)
+        self.create_subscription(String, "lightnav/instruction", self.on_instruction, 10)
+        self.create_timer(0.2, self.tick)
+        self.get_logger().info(f"LightNav bridge ready. RGB={camera_topic}, server={uri}")
+
+    def report(self, message):
+        self.status.publish(String(data=message))
+        self.get_logger().info(message)
+
+    def on_image(self, message):
+        self.images.append(message)
+
+    def finish(self, message):
+        self.instruction = ""
+        self.cancel_requested = False
+        self.report(message)
+
+    def on_instruction(self, message):
+        instruction = message.data.strip()
+        if not instruction:
+            if self.instruction:
+                self.cancel_requested = True
+                if self.goal_handle is not None:
+                    self.goal_handle.cancel_goal_async()
+                if self.pending is None and not self.navigating:
+                    self.finish("cancelled")
+            return
+        if self.instruction:
+            self.report("busy")
+            return
+        self.instruction = instruction
+        self.reset_model = True
+        self.segments = 0
+        self.report("instruction accepted")
+
+    def tick(self):
+        if self.pending is not None:
+            if self.pending.done():
+                self.handle_prediction()
+            return
+        if self.navigating or not self.instruction or not self.images:
+            return
+        if not self.navigation.server_is_ready():
+            return
+        if self.segments >= self.max_segments:
+            self.finish("segment limit reached")
+            return
+
+        try:
+            latest = self.tf.lookup_transform(self.goal_frame, self.base_frame, Time())
+            latest_stamp = Time.from_msg(latest.header.stamp)
+            image = next(
+                (frame for frame in reversed(self.images)
+                 if Time.from_msg(frame.header.stamp) <= latest_stamp),
+                None,
+            )
+            if image is None:
+                return
+            stamp = Time.from_msg(image.header.stamp)
+            if stamp.nanoseconds == 0 or (self.get_clock().now() - stamp).nanoseconds > 1_000_000_000:
+                return
+            transform = self.tf.lookup_transform(self.goal_frame, self.base_frame, stamp)
+        except TransformException:
+            return
+        try:
+            frame = self.cv_bridge.imgmsg_to_cv2(image, desired_encoding="bgr8")
+            encoded, jpeg = cv2.imencode(".jpg", frame)
+            if not encoded:
+                raise ValueError("JPEG encoding failed")
+        except Exception as exc:
+            self.finish(f"camera error: {exc}")
+            return
+        self.frame_pose = transform.transform
+        self.pending = self.worker.submit(
+            self.model.predict, base64.b64encode(jpeg).decode("ascii"),
+            self.instruction, self.reset_model,
+        )
+        self.reset_model = False
+
+    def handle_prediction(self):
+        pending, self.pending = self.pending, None
+        if self.cancel_requested:
+            self.finish("cancelled")
+            return
+        try:
+            prediction = pending.result()
+            if prediction["stop"]:
+                self.finish("model requested stop")
+                return
+            goal = self.goal_from_waypoints(prediction["actions"]["actions"])
+            self.navigating = True
+            self.navigation.send_goal_async(goal).add_done_callback(self.on_goal_response)
+            self.segments += 1
+        except Exception as exc:
+            self.navigating = False
+            self.finish(f"navigation request failed: {exc}")
+
+    def goal_from_waypoints(self, waypoints):
+        # Rows are cumulative offsets at image capture time. Ignore moves inside Nav2's goal tolerance.
+        for forward, left, turn in reversed(waypoints):
+            if not all(math.isfinite(value) for value in (forward, left, turn)):
+                continue
+            if 0.3 <= math.hypot(forward, left) <= 2.0:
+                break
+        else:
+            raise ValueError("model returned no usable translational waypoint")
+
+        position = self.frame_pose.translation
+        q = self.frame_pose.rotation
+        yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y**2 + q.z**2))
+        goal = NavigateToPose.Goal()
+        goal.behavior_tree = self.behavior_tree
+        goal.pose.header.frame_id = self.goal_frame
+        goal.pose.header.stamp = self.get_clock().now().to_msg()
+        goal.pose.pose.position.x = position.x + forward * math.cos(yaw) - left * math.sin(yaw)
+        goal.pose.pose.position.y = position.y + forward * math.sin(yaw) + left * math.cos(yaw)
+        goal.pose.pose.orientation.z = math.sin((yaw + turn) / 2.0)
+        goal.pose.pose.orientation.w = math.cos((yaw + turn) / 2.0)
+        return goal
+
+    def on_goal_response(self, future):
+        try:
+            handle = future.result()
+            if not handle.accepted:
+                raise RuntimeError("Nav2 rejected the goal")
+            self.goal_handle = handle
+            handle.get_result_async().add_done_callback(self.on_goal_result)
+            if self.cancel_requested:
+                handle.cancel_goal_async()
+        except Exception as exc:
+            self.navigating = False
+            self.goal_handle = None
+            self.finish(f"Nav2 goal failed: {exc}")
+
+    def on_goal_result(self, future):
+        self.navigating = False
+        self.goal_handle = None
+        self.images.clear()
+        try:
+            status = future.result().status
+            if self.cancel_requested:
+                self.finish("cancelled")
+            elif status != GoalStatus.STATUS_SUCCEEDED:
+                self.finish(f"Nav2 stopped with action status {status}")
+            else:
+                self.report(f"segment {self.segments} reached")
+        except Exception as exc:
+            self.finish(f"Nav2 result failed: {exc}")
+
+
+def main():
+    rclpy.init()
+    node = LightNavBridge()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.worker.shutdown(wait=True)
+        node.model.close()
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()

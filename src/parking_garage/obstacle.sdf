@@ -1,0 +1,9 @@
+<sdf version="1.6">
+  <model name="temporary_crate">
+    <static>true</static>
+    <link name="box">
+      <collision name="solid"><geometry><box><size>0.55 0.62 0.76</size></box></geometry></collision>
+      <visual name="orange"><geometry><box><size>0.55 0.62 0.76</size></box></geometry><material><ambient>1 0.18 0.02 1</ambient><diffuse>1 0.18 0.02 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>
